@@ -1,0 +1,1406 @@
+{
+ "version": "2.4",
+ "direccion": "Av. Miguel Grau 565, Huaral",
+ "telefono": "999 145 324",
+ "whatsapp": "https://wa.me/51999145324",
+ "mapa": "https://maps.app.goo.gl/bSiG7LZcqcbCUJ9Q6",
+ "web": "https://gzus1204.github.io/ramadita-web/#hoy",
+ "carta": "https://gzus1204.github.io/ramadita-web/data/carta-hoy.json",
+ "abre": 7,
+ "cierra": 17,
+ "pago": "Yape o efectivo",
+ "feriados": [
+  {
+   "fecha": "2027-01-01",
+   "motivo": "Año Nuevo",
+   "dia": "1 de enero",
+   "regreso": "2 de enero",
+   "deseo": "¡Feliz año para usted y su familia!"
+  }
+ ],
+ "chat": [
+  {
+   "id": "saludo",
+   "icono": "👋",
+   "titulo": "Saludo",
+   "claves": "hola buenas inicio",
+   "pasos": {
+    "inicio": {
+     "texto": "{saludo} 😊 Gracias por escribir a La Ramadita de Grau. ¿En qué le podemos ayudar?",
+     "opciones": [
+      {
+       "si": "Pregunta por el menú",
+       "a": "menu/inicio"
+      },
+      {
+       "si": "Quiere delivery",
+       "a": "delivery/inicio"
+      },
+      {
+       "si": "Quiere pedir para llevar",
+       "a": "llevar/inicio"
+      },
+      {
+       "si": "Quiere reservar",
+       "a": "reserva/inicio"
+      },
+      {
+       "si": "Pregunta dónde están o el horario",
+       "a": "ubicacion/inicio"
+      },
+      {
+       "si": "Tiene un reclamo",
+       "a": "reclamo/inicio"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "menu",
+   "icono": "🍽️",
+   "titulo": "Menú de hoy",
+   "claves": "carta platos almuerzo desayuno que hay",
+   "pasos": {
+    "inicio": {
+     "carta": true,
+     "texto": "{saludo} 😊 Le adjunto nuestra carta de hoy. También puede verla aquí: {web}\n\n¿Qué platito le provoca?",
+     "opciones": [
+      {
+       "si": "Ya eligió su plato",
+       "a": "eligio"
+      },
+      {
+       "si": "Pregunta el precio",
+       "a": "precio/inicio"
+      },
+      {
+       "si": "Pide un plato que no hay",
+       "a": "nohay"
+      },
+      {
+       "si": "Solo estaba consultando",
+       "a": "consulta"
+      }
+     ]
+    },
+    "sincarta": {
+     "texto": "{saludo} 😊 Todavía estamos preparando la carta de hoy. Apenas esté lista, se la enviamos por aquí. 🙌",
+     "nota": "Cuando la carta esté lista, no olvides enviársela.",
+     "opciones": [
+      {
+       "si": "Ya está lista la carta",
+       "a": "inicio"
+      }
+     ]
+    },
+    "eligio": {
+     "texto": "¡Muy buena elección! 😋 ¿Desea comer en el local, recogerlo o que se lo enviemos por delivery?",
+     "opciones": [
+      {
+       "si": "Viene al local",
+       "a": "viene"
+      },
+      {
+       "si": "Lo recoge",
+       "a": "llevar/datos"
+      },
+      {
+       "si": "Quiere delivery",
+       "a": "delivery/datos"
+      }
+     ]
+    },
+    "viene": {
+     "texto": "¡Perfecto! Lo esperamos en {direccion}. 📍 Atendemos hasta las 5:00 p. m.\n\nLos platos están sujetos a disponibilidad del día.",
+     "opciones": [
+      {
+       "si": "Pregunta cómo llegar",
+       "a": "ubicacion/mapa"
+      },
+      {
+       "si": "Quiere asegurar su mesa",
+       "a": "reserva/inicio"
+      },
+      {
+       "si": "Agradece o se despide",
+       "a": "despedida/inicio"
+      }
+     ]
+    },
+    "nohay": {
+     "texto": "Ese plato no lo tenemos hoy, disculpe. 🙏 Nuestra carta cambia todos los días. ¿Le provoca alguna de las opciones de hoy?",
+     "opciones": [
+      {
+       "si": "Eligió otro plato",
+       "a": "eligio"
+      },
+      {
+       "si": "Prefiere otro día",
+       "a": "consulta"
+      }
+     ]
+    },
+    "consulta": {
+     "texto": "¡Con gusto! 😊 Cada día publicamos la carta aquí: {web}\n\nCuando desee, estamos para atenderlo.",
+     "opciones": []
+    }
+   }
+  },
+  {
+   "id": "delivery",
+   "icono": "🛵",
+   "titulo": "Delivery",
+   "claves": "envio moto mandar llevar a casa domicilio",
+   "pasos": {
+    "inicio": {
+     "carta": true,
+     "texto": "¡Sí hacemos delivery! 🛵 El costo de la moto es aparte, lo cubre el cliente y depende de la distancia.\n\nLe adjunto la carta de hoy. Envíenos su pedido y su ubicación, y le confirmamos el total con el envío.",
+     "opciones": [
+      {
+       "si": "Envió pedido y ubicación",
+       "a": "revisando"
+      },
+      {
+       "si": "Envió solo el pedido",
+       "a": "faltaubicacion"
+      },
+      {
+       "si": "Envió solo la ubicación",
+       "a": "faltapedido"
+      },
+      {
+       "si": "Pregunta cuánto cuesta la moto",
+       "a": "costomoto"
+      },
+      {
+       "si": "Prefiere recogerlo",
+       "a": "llevar/datos"
+      }
+     ]
+    },
+    "datos": {
+     "texto": "¡Claro! 🛵 El costo de la moto es aparte, lo cubre el cliente y depende de la distancia. Envíenos su pedido completo y su ubicación, y le confirmamos el total.",
+     "opciones": [
+      {
+       "si": "Envió pedido y ubicación",
+       "a": "revisando"
+      },
+      {
+       "si": "Envió solo el pedido",
+       "a": "faltaubicacion"
+      },
+      {
+       "si": "Prefiere recogerlo",
+       "a": "llevar/datos"
+      }
+     ]
+    },
+    "faltaubicacion": {
+     "texto": "¡Anotado! 🙌 ¿Nos comparte su ubicación por aquí y una referencia? Así consultamos el costo de la moto.",
+     "opciones": [
+      {
+       "si": "Envió la ubicación",
+       "a": "revisando"
+      }
+     ]
+    },
+    "faltapedido": {
+     "texto": "¡Gracias! 📍 Ya tenemos su ubicación. ¿Qué platos desea y cuántos de cada uno?",
+     "opciones": [
+      {
+       "si": "Envió el pedido",
+       "a": "revisando"
+      }
+     ]
+    },
+    "costomoto": {
+     "texto": "Depende de la distancia. 📍 Compártanos su ubicación por aquí y en breve le confirmamos el costo exacto.",
+     "opciones": [
+      {
+       "si": "Envió la ubicación, falta el pedido",
+       "a": "faltapedido"
+      },
+      {
+       "si": "Envió pedido y ubicación",
+       "a": "revisando"
+      }
+     ]
+    },
+    "revisando": {
+     "texto": "¡Recibido, gracias! 🙌 Estamos revisando su pedido y el costo de la moto. En breve le confirmamos el total.",
+     "nota": "Confirma con cocina que haya los platos y consulta el costo de la moto.",
+     "opciones": [
+      {
+       "si": "Ya tengo el total",
+       "a": "total"
+      },
+      {
+       "si": "Se acabó un plato",
+       "a": "agotado"
+      }
+     ]
+    },
+    "agotado": {
+     "texto": "Le pedimos disculpas, uno de los platos de su pedido se acaba de terminar. 🙏 ¿Le gustaría cambiarlo por otro de la carta de hoy?",
+     "opciones": [
+      {
+       "si": "Eligió otro plato",
+       "a": "revisando"
+      },
+      {
+       "si": "Ya no desea el pedido",
+       "a": "noacepta"
+      }
+     ]
+    },
+    "total": {
+     "campos": [
+      {
+       "id": "comida",
+       "nombre": "Comida",
+       "tipo": "soles"
+      },
+      {
+       "id": "moto",
+       "nombre": "Moto",
+       "tipo": "soles"
+      }
+     ],
+     "texto": "¡Listo! Este es el total de su pedido:\n🍽️ Comida: S/ {comida}\n🛵 Moto: S/ {moto}\n*Total: S/ {suma}*\n\n¿Se lo confirmamos?",
+     "opciones": [
+      {
+       "si": "Sí, confirma",
+       "a": "confirmado"
+      },
+      {
+       "si": "Pregunta cómo pagar",
+       "a": "pago/inicio"
+      },
+      {
+       "si": "Le parece caro el envío",
+       "a": "caro"
+      },
+      {
+       "si": "Ya no desea el pedido",
+       "a": "noacepta"
+      }
+     ]
+    },
+    "caro": {
+     "texto": "Lo entendemos. 😊 El costo de la moto depende de la distancia. Si prefiere, puede recoger su pedido en {direccion} y así no paga envío. ¿Cómo le conviene más?",
+     "opciones": [
+      {
+       "si": "Lo recoge",
+       "a": "llevar/revisando"
+      },
+      {
+       "si": "Acepta el envío",
+       "a": "confirmado"
+      },
+      {
+       "si": "Ya no desea el pedido",
+       "a": "noacepta"
+      }
+     ]
+    },
+    "confirmado": {
+     "texto": "¡Pedido confirmado! ✅ Ya lo estamos preparando. Le avisamos por aquí cuando salga la moto.",
+     "nota": "Pasa el pedido a cocina ahora mismo.",
+     "opciones": [
+      {
+       "si": "Ya salió la moto",
+       "a": "salio"
+      },
+      {
+       "si": "Pregunta por qué demora",
+       "a": "demora"
+      }
+     ]
+    },
+    "demora": {
+     "texto": "Disculpe la espera. 🙏 Estamos revisando su pedido en este momento y en breve le confirmamos.",
+     "nota": "Averigua primero y responde con la verdad. No prometas una hora que no puedas cumplir.",
+     "opciones": [
+      {
+       "si": "Ya salió la moto",
+       "a": "salio"
+      },
+      {
+       "si": "Está molesto",
+       "a": "reclamo/inicio"
+      }
+     ]
+    },
+    "salio": {
+     "texto": "¡Su pedido ya va en camino! 🛵 Por favor, esté atento a su celular.",
+     "opciones": [
+      {
+       "si": "Ya lo recibió",
+       "a": "despedida/pedido"
+      },
+      {
+       "si": "Hubo un problema",
+       "a": "reclamo/inicio"
+      }
+     ]
+    },
+    "noacepta": {
+     "texto": "No se preocupe, gracias por escribirnos. 😊 Cuando desee, estamos para atenderlo.",
+     "opciones": []
+    }
+   }
+  },
+  {
+   "id": "llevar",
+   "icono": "🥡",
+   "titulo": "Para llevar",
+   "claves": "recoger recojo pedido",
+   "pasos": {
+    "inicio": {
+     "carta": true,
+     "texto": "¡Con mucho gusto! Le adjunto la carta de hoy. Escríbanos qué platos desea, a nombre de quién y a qué hora pasaría a recogerlos. 🙌",
+     "opciones": [
+      {
+       "si": "Envió todos los datos",
+       "a": "revisando"
+      },
+      {
+       "si": "Falta algún dato",
+       "a": "falta"
+      },
+      {
+       "si": "Prefiere delivery",
+       "a": "delivery/datos"
+      }
+     ]
+    },
+    "datos": {
+     "texto": "¡Perfecto! 🙌 Escríbanos qué platos desea, a nombre de quién y a qué hora pasaría a recogerlos.",
+     "opciones": [
+      {
+       "si": "Envió todos los datos",
+       "a": "revisando"
+      },
+      {
+       "si": "Falta algún dato",
+       "a": "falta"
+      }
+     ]
+    },
+    "falta": {
+     "texto": "¡Gracias! Para anotarlo bien, ¿nos confirma los platos y la cantidad, su nombre y la hora de recojo? 😊",
+     "opciones": [
+      {
+       "si": "Ya envió todo",
+       "a": "revisando"
+      }
+     ]
+    },
+    "revisando": {
+     "texto": "¡Anotado, gracias! 🙌 Revisamos su pedido y en breve le confirmamos.",
+     "nota": "Confirma con cocina que haya los platos y que lleguen a la hora.",
+     "opciones": [
+      {
+       "si": "Todo conforme",
+       "a": "confirmado"
+      },
+      {
+       "si": "Se acabó un plato",
+       "a": "agotado"
+      },
+      {
+       "si": "No llegamos a esa hora",
+       "a": "otrahora"
+      }
+     ]
+    },
+    "agotado": {
+     "texto": "Le pedimos disculpas, uno de los platos se acaba de terminar. 🙏 ¿Le gustaría cambiarlo por otro de la carta de hoy?",
+     "opciones": [
+      {
+       "si": "Eligió otro plato",
+       "a": "revisando"
+      },
+      {
+       "si": "Ya no desea el pedido",
+       "a": "delivery/noacepta"
+      }
+     ]
+    },
+    "otrahora": {
+     "texto": "Para esa hora no alcanzamos a tenerlo listo, disculpe. 🙏 ¿Podría pasar un poquito más tarde?",
+     "opciones": [
+      {
+       "si": "Aceptó",
+       "a": "confirmado"
+      },
+      {
+       "si": "No puede",
+       "a": "delivery/noacepta"
+      }
+     ]
+    },
+    "confirmado": {
+     "campos": [
+      {
+       "id": "comida",
+       "nombre": "Total",
+       "tipo": "soles"
+      }
+     ],
+     "texto": "¡Pedido confirmado! ✅ El total es S/ {comida}. Lo esperamos en {direccion}. 📍\n\nLe avisamos por aquí cuando esté listo.",
+     "opciones": [
+      {
+       "si": "El pedido ya está listo",
+       "a": "listo"
+      },
+      {
+       "si": "Pregunta cómo pagar",
+       "a": "pago/inicio"
+      }
+     ]
+    },
+    "listo": {
+     "texto": "¡Su pedido ya está listo! 🥡 Puede pasar a recogerlo cuando guste. ¡Lo esperamos!",
+     "opciones": [
+      {
+       "si": "Ya lo recogió",
+       "a": "despedida/pedido"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "reserva",
+   "icono": "📅",
+   "titulo": "Reserva",
+   "claves": "mesa separar cumpleaños grupo adelanto",
+   "pasos": {
+    "inicio": {
+     "texto": "¡Claro que sí! 😊 Indíquenos por favor su nombre, el día, la hora y cuántas personas vienen.\n\nLas reservas se separan con un pago por adelantado.{avisoFeriado}",
+     "opciones": [
+      {
+       "si": "Envió todos los datos",
+       "a": "revisando"
+      },
+      {
+       "si": "Falta algún dato",
+       "a": "falta"
+      },
+      {
+       "si": "Pregunta por qué se paga antes",
+       "a": "porque"
+      },
+      {
+       "si": "No quiere pagar por adelantado",
+       "a": "sinadelanto"
+      }
+     ]
+    },
+    "falta": {
+     "texto": "¡Gracias! Para revisar su reserva, ¿nos confirma su nombre, el día, la hora y el número de personas?",
+     "opciones": [
+      {
+       "si": "Ya envió todo",
+       "a": "revisando"
+      }
+     ]
+    },
+    "porque": {
+     "texto": "El adelanto nos permite separar su mesa y tener todo preparado para cuando llegue. 😊 ¿Desea que revisemos la disponibilidad?",
+     "opciones": [
+      {
+       "si": "Sí, acepta",
+       "a": "falta"
+      },
+      {
+       "si": "No quiere adelantar",
+       "a": "sinadelanto"
+      }
+     ]
+    },
+    "sinadelanto": {
+     "texto": "Lo entendemos. 😊 También puede venir sin reserva: lo atendemos por orden de llegada, de 7:00 a. m. a 5:00 p. m.{avisoFeriado}\n\n¡Lo esperamos!",
+     "opciones": [
+      {
+       "si": "Agradece o se despide",
+       "a": "despedida/inicio"
+      }
+     ]
+    },
+    "revisando": {
+     "texto": "¡Listo, gracias por los datos! 🙌 Revisamos la disponibilidad y en breve le confirmamos.",
+     "nota": "Anota la reserva y revisa que haya espacio antes de pedir el pago.",
+     "opciones": [
+      {
+       "si": "Sí hay espacio",
+       "a": "hay"
+      },
+      {
+       "si": "No hay espacio",
+       "a": "nohay"
+      }
+     ]
+    },
+    "hay": {
+     "texto": "¡Buenas noticias! 🎉 Sí tenemos disponibilidad. Enseguida le enviamos los datos para el adelanto. Cuando lo realice, envíenos por favor la captura.",
+     "opciones": [
+      {
+       "si": "Envió la captura",
+       "a": "captura"
+      }
+     ]
+    },
+    "nohay": {
+     "texto": "Para ese horario ya no tenemos disponibilidad, disculpe. 🙏 ¿Le acomodaría otra hora u otro día?",
+     "opciones": [
+      {
+       "si": "Propuso otra hora o día",
+       "a": "revisando"
+      },
+      {
+       "si": "No puede",
+       "a": "delivery/noacepta"
+      }
+     ]
+    },
+    "captura": {
+     "texto": "¡Recibido, gracias! 🙌 Verificamos el pago y en breve le confirmamos su reserva.",
+     "nota": "Revisa en tu cuenta que el dinero haya llegado. No te guíes solo por la captura.",
+     "opciones": [
+      {
+       "si": "El pago sí llegó",
+       "a": "confirmada"
+      },
+      {
+       "si": "El pago no aparece",
+       "a": "nollego"
+      }
+     ]
+    },
+    "nollego": {
+     "texto": "Todavía no vemos el pago en nuestra cuenta. 🙏 ¿Podría revisar por favor si la operación se completó?",
+     "opciones": [
+      {
+       "si": "Ya apareció el pago",
+       "a": "confirmada"
+      }
+     ]
+    },
+    "confirmada": {
+     "texto": "¡Su reserva está confirmada! ✅ Lo esperamos en {direccion}. 📍\n\nSi necesita cambiar algo, avísenos por aquí con anticipación. ¡Muchas gracias!",
+     "opciones": [
+      {
+       "si": "Agradece o se despide",
+       "a": "despedida/inicio"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "precio",
+   "icono": "💰",
+   "titulo": "Precios",
+   "claves": "cuanto cuesta esta vale",
+   "pasos": {
+    "inicio": {
+     "texto": "¡Con gusto! 😊 ¿De qué plato desea saber el precio?",
+     "opciones": [
+      {
+       "si": "Dijo qué plato",
+       "a": "dar"
+      }
+     ]
+    },
+    "dar": {
+     "campos": [
+      {
+       "id": "plato",
+       "nombre": "Plato",
+       "tipo": "plato"
+      },
+      {
+       "id": "precio",
+       "nombre": "Precio",
+       "tipo": "soles"
+      }
+     ],
+     "texto": "{plato}: S/ {precio}. 😋 ¿Desea que se lo preparemos?",
+     "opciones": [
+      {
+       "si": "Sí, lo quiere",
+       "a": "menu/eligio"
+      },
+      {
+       "si": "Le parece caro",
+       "a": "caro"
+      },
+      {
+       "si": "Lo va a pensar",
+       "a": "menu/consulta"
+      }
+     ]
+    },
+    "caro": {
+     "texto": "Lo entendemos. 😊 Si gusta, le ayudamos a elegir otra opción de la carta de hoy. ¿Qué le provoca: pollo, carne o pescado?",
+     "nota": "No discutas el precio ni ofrezcas descuentos sin permiso.",
+     "opciones": [
+      {
+       "si": "Eligió otra opción",
+       "a": "dar"
+      },
+      {
+       "si": "Lo va a pensar",
+       "a": "menu/consulta"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ubicacion",
+   "icono": "📍",
+   "titulo": "Dirección y horario",
+   "claves": "donde estan hora abren cierran mapa llegar ubicacion",
+   "pasos": {
+    "inicio": {
+     "texto": "Estamos en {direccion}. 📍\n🕖 Atendemos todos los días de 7:00 a. m. a 5:00 p. m.\nDesayunos hasta las 11:30 y, desde esa hora, almuerzos.{avisoFeriado}\n\nCómo llegar: {mapa}",
+     "opciones": [
+      {
+       "si": "Pregunta por el menú",
+       "a": "menu/inicio"
+      },
+      {
+       "si": "Quiere reservar",
+       "a": "reserva/inicio"
+      },
+      {
+       "si": "Dice que ya viene",
+       "a": "yaviene"
+      }
+     ]
+    },
+    "mapa": {
+     "texto": "Aquí puede ver cómo llegar: {mapa} 📍\n\nEstamos en {direccion}.",
+     "opciones": [
+      {
+       "si": "Dice que ya viene",
+       "a": "yaviene"
+      }
+     ]
+    },
+    "yaviene": {
+     "texto": "¡Excelente! 😊 Lo esperamos con mucho gusto.",
+     "opciones": []
+    }
+   }
+  },
+  {
+   "id": "pago",
+   "icono": "📲",
+   "titulo": "Formas de pago",
+   "claves": "yape plin efectivo tarjeta pagar",
+   "pasos": {
+    "inicio": {
+     "texto": "Puede pagar con {pago}. 😊 Si paga por Yape, envíenos por favor la captura.",
+     "opciones": [
+      {
+       "si": "Envió la captura",
+       "a": "captura"
+      },
+      {
+       "si": "Paga al recibir o recoger",
+       "a": "alrecibir"
+      }
+     ]
+    },
+    "captura": {
+     "texto": "¡Recibido, gracias! 🙌 Verificamos el pago y en breve le confirmamos.",
+     "nota": "Revisa en tu cuenta que el dinero haya llegado. No te guíes solo por la captura.",
+     "opciones": [
+      {
+       "si": "El pago sí llegó",
+       "a": "ok"
+      },
+      {
+       "si": "El pago no aparece",
+       "a": "nollego"
+      }
+     ]
+    },
+    "nollego": {
+     "texto": "Todavía no vemos el pago en nuestra cuenta. 🙏 ¿Podría revisar por favor si la operación se completó?",
+     "opciones": [
+      {
+       "si": "Ya apareció el pago",
+       "a": "ok"
+      }
+     ]
+    },
+    "ok": {
+     "texto": "¡Pago confirmado! ✅ Muchas gracias.",
+     "opciones": [
+      {
+       "si": "Ya salió la moto",
+       "a": "delivery/salio"
+      },
+      {
+       "si": "El pedido está listo para recoger",
+       "a": "llevar/listo"
+      }
+     ]
+    },
+    "alrecibir": {
+     "texto": "¡Perfecto! 🙌 Tomamos nota. Muchas gracias.",
+     "nota": "Acepta esto solo si el encargado lo permite.",
+     "opciones": [
+      {
+       "si": "Ya salió la moto",
+       "a": "delivery/salio"
+      },
+      {
+       "si": "El pedido está listo para recoger",
+       "a": "llevar/listo"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "reclamo",
+   "icono": "🙏",
+   "titulo": "Reclamo",
+   "claves": "queja molesto problema frio demora mal",
+   "pasos": {
+    "inicio": {
+     "texto": "Lamentamos mucho lo sucedido y le agradecemos que nos avise. 🙏 Cuéntenos por favor qué pasó y, si tiene una foto, envíenosla.",
+     "nota": "No discutas, no culpes a nadie y no ofrezcas devolución sin permiso del encargado.",
+     "opciones": [
+      {
+       "si": "Contó lo que pasó",
+       "a": "revisando"
+      },
+      {
+       "si": "Escribe muy molesto",
+       "a": "molesto"
+      }
+     ]
+    },
+    "molesto": {
+     "texto": "Entendemos su molestia y le pedimos disculpas. 🙏 Queremos ayudarle. ¿Nos cuenta qué pasó para revisarlo ahora mismo?",
+     "nota": "Respira y responde con calma. Si insulta, no contestes igual: avisa al encargado.",
+     "opciones": [
+      {
+       "si": "Contó lo que pasó",
+       "a": "revisando"
+      }
+     ]
+    },
+    "revisando": {
+     "texto": "Gracias por contarnos. Lo revisamos con el encargado y en breve le respondemos por aquí.",
+     "nota": "Avisa al encargado ahora. No dejes al cliente sin respuesta.",
+     "opciones": [
+      {
+       "si": "Fue error nuestro",
+       "a": "error"
+      },
+      {
+       "si": "Todavía no hay respuesta",
+       "a": "espera"
+      }
+     ]
+    },
+    "espera": {
+     "texto": "Seguimos revisando su caso, no lo hemos olvidado. 🙏 Apenas tengamos la respuesta, le escribimos por aquí.",
+     "opciones": [
+      {
+       "si": "Fue error nuestro",
+       "a": "error"
+      }
+     ]
+    },
+    "error": {
+     "texto": "Ya lo revisamos y tiene razón: fue un error nuestro. Le pedimos disculpas. 🙏 Queremos solucionarlo. ¿Qué le parecería una buena solución?",
+     "nota": "El encargado decide la solución antes de prometer algo.",
+     "opciones": [
+      {
+       "si": "Quedó resuelto",
+       "a": "resuelto"
+      }
+     ]
+    },
+    "resuelto": {
+     "texto": "Muchas gracias por su comprensión y por darnos la oportunidad de mejorar. 🙏 Esperamos atenderlo pronto como se merece.",
+     "opciones": []
+    }
+   }
+  },
+  {
+   "id": "cerrado",
+   "icono": "🌙",
+   "titulo": "Cerrado",
+   "claves": "feriado noche atienden abierto",
+   "pasos": {
+    "inicio": {
+     "texto": "{saludo} 😊 Gracias por escribirnos. En este momento estamos cerrados. Atendemos todos los días de 7:00 a. m. a 5:00 p. m.{avisoFeriado}\n\nDéjenos su consulta y le respondemos apenas abramos.",
+     "opciones": [
+      {
+       "si": "Quiere reservar",
+       "a": "reserva/inicio"
+      },
+      {
+       "si": "Pregunta dónde estamos",
+       "a": "ubicacion/mapa"
+      }
+     ]
+    },
+    "feriado": {
+     "texto": "{feriado}",
+     "opciones": [
+      {
+       "si": "Agradece o se despide",
+       "a": "despedida/inicio"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "despedida",
+   "icono": "💛",
+   "titulo": "Gracias y despedida",
+   "claves": "chau agradecer",
+   "pasos": {
+    "inicio": {
+     "texto": "¡Gracias a usted! 💛 Será un gusto atenderlo en La Ramadita de Grau.",
+     "opciones": []
+    },
+    "pedido": {
+     "texto": "¡Muchas gracias por su preferencia! 💛 Esperamos que lo disfrute. Cuéntenos qué le pareció, su opinión nos ayuda mucho.",
+     "opciones": [
+      {
+       "si": "Le gustó",
+       "a": "gusto"
+      },
+      {
+       "si": "No le gustó",
+       "a": "reclamo/inicio"
+      }
+     ]
+    },
+    "gusto": {
+     "texto": "¡Qué alegría! 😊 Muchas gracias por contarnos. ¡Lo esperamos pronto!",
+     "opciones": []
+    }
+   }
+  }
+ ],
+ "facebook": [
+  {
+   "id": "fb-menu",
+   "titulo": "Menú",
+   "claves": "facebook comentario carta platos",
+   "pasos": {
+    "inicio": {
+     "texto": "¡Hola! 😊 Aquí puede ver nuestra carta: {web}\n\nPara hacer su pedido, escríbanos por WhatsApp: {whatsapp}",
+     "opciones": [
+      {
+       "si": "Pregunta el precio",
+       "a": "fb-precio/inicio"
+      },
+      {
+       "si": "Quiere delivery",
+       "a": "fb-delivery/inicio"
+      },
+      {
+       "si": "Dice que no tiene WhatsApp",
+       "a": "fb-messenger/llamar"
+      },
+      {
+       "si": "Agradece o se despide",
+       "a": "fb-bonito/inicio"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "fb-precio",
+   "titulo": "Precio",
+   "claves": "facebook comentario cuanto cuesta",
+   "pasos": {
+    "inicio": {
+     "texto": "¡Hola! 😊 Escríbanos por WhatsApp y con gusto le damos los precios de hoy: {whatsapp}\n\n📱 {telefono}",
+     "nota": "No dejes la pregunta sin responder: otras personas también la leen.",
+     "opciones": [
+      {
+       "si": "Dice que no tiene WhatsApp",
+       "a": "fb-messenger/llamar"
+      },
+      {
+       "si": "Agradece o se despide",
+       "a": "fb-bonito/inicio"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "fb-delivery",
+   "titulo": "Delivery",
+   "claves": "facebook comentario envio moto pedido",
+   "pasos": {
+    "inicio": {
+     "texto": "¡Hola! Sí hacemos delivery. 🛵 El costo de la moto es aparte y depende de la distancia.\n\nEnvíenos su pedido y su ubicación por WhatsApp: {whatsapp}",
+     "nota": "No pidas direcciones ni teléfonos en los comentarios: los ve todo el mundo.",
+     "opciones": [
+      {
+       "si": "Dice que no tiene WhatsApp",
+       "a": "fb-messenger/llamar"
+      },
+      {
+       "si": "Agradece o se despide",
+       "a": "fb-bonito/inicio"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "fb-reserva",
+   "titulo": "Reserva",
+   "claves": "facebook comentario mesa",
+   "pasos": {
+    "inicio": {
+     "texto": "¡Hola! 😊 Con gusto le ayudamos con su reserva. Escríbanos por WhatsApp y revisamos la disponibilidad: {whatsapp}",
+     "opciones": [
+      {
+       "si": "Dice que no tiene WhatsApp",
+       "a": "fb-messenger/llamar"
+      },
+      {
+       "si": "Agradece o se despide",
+       "a": "fb-bonito/inicio"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "fb-ubicacion",
+   "titulo": "Dirección y horario",
+   "claves": "facebook comentario donde hora",
+   "pasos": {
+    "inicio": {
+     "texto": "¡Hola! Estamos en {direccion}. 📍 Atendemos todos los días de 7:00 a. m. a 5:00 p. m.{avisoFeriado}\n\nCómo llegar: {mapa}",
+     "opciones": [
+      {
+       "si": "Pregunta por el menú",
+       "a": "fb-menu/inicio"
+      },
+      {
+       "si": "Agradece o se despide",
+       "a": "fb-bonito/inicio"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "fb-messenger",
+   "titulo": "Mensaje privado",
+   "claves": "facebook mensaje privado chat interno",
+   "pasos": {
+    "inicio": {
+     "texto": "{saludo} 😊 Gracias por escribir a La Ramadita de Grau. Para atenderle más rápido, escríbanos por WhatsApp tocando aquí: {whatsapp}\n\n📱 {telefono}",
+     "opciones": [
+      {
+       "si": "Dice que ya escribió",
+       "a": "yaescribio"
+      },
+      {
+       "si": "Prefiere seguir por aquí",
+       "a": "seguir"
+      },
+      {
+       "si": "Dice que no tiene WhatsApp",
+       "a": "llamar"
+      },
+      {
+       "si": "Tiene un reclamo",
+       "a": "reclamo/inicio"
+      }
+     ]
+    },
+    "yaescribio": {
+     "texto": "¡Perfecto, gracias! 🙌 Le respondemos por WhatsApp en un momento.",
+     "nota": "Revisa WhatsApp ahora para no dejarlo esperando.",
+     "opciones": []
+    },
+    "seguir": {
+     "texto": "¡Claro que sí! 😊 Aquí puede ver nuestra carta: {web}\n\n¿En qué le podemos ayudar?",
+     "opciones": [
+      {
+       "si": "Ya eligió su plato",
+       "a": "menu/eligio"
+      },
+      {
+       "si": "Quiere delivery",
+       "a": "delivery/datos"
+      },
+      {
+       "si": "Quiere reservar",
+       "a": "reserva/inicio"
+      },
+      {
+       "si": "Pregunta el precio",
+       "a": "precio/inicio"
+      }
+     ]
+    },
+    "llamar": {
+     "texto": "No se preocupe. 😊 También puede llamarnos al {telefono} o escribirnos por mensaje privado a esta página, y le atendemos con gusto.",
+     "opciones": []
+    }
+   }
+  },
+  {
+   "id": "fb-bonito",
+   "titulo": "Comentario bonito",
+   "claves": "facebook felicita rico gracias",
+   "pasos": {
+    "inicio": {
+     "texto": "¡Muchas gracias por su comentario! 💛 Será un gusto atenderle siempre en La Ramadita de Grau.",
+     "opciones": []
+    }
+   }
+  },
+  {
+   "id": "fb-reclamo",
+   "titulo": "Reclamo en público",
+   "claves": "facebook queja molesto malo",
+   "pasos": {
+    "inicio": {
+     "texto": "Lamentamos mucho lo sucedido y le agradecemos que nos avise. 🙏 Queremos ayudarle. Escríbanos por favor por WhatsApp para revisarlo con usted: {whatsapp}",
+     "nota": "No discutas ni des detalles en público, y no borres el comentario. Avisa al encargado.",
+     "opciones": [
+      {
+       "si": "Escribió por WhatsApp",
+       "a": "reclamo/inicio"
+      },
+      {
+       "si": "Sigue reclamando en público",
+       "a": "sigue"
+      }
+     ]
+    },
+    "sigue": {
+     "texto": "Entendemos su molestia y le pedimos disculpas. 🙏 Ya avisamos al encargado y queremos solucionarlo. Le esperamos por mensaje privado o por WhatsApp: {whatsapp}",
+     "nota": "Responde así una sola vez. Si hay insultos, no contestes y avisa al encargado.",
+     "opciones": [
+      {
+       "si": "Escribió por WhatsApp",
+       "a": "reclamo/inicio"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "persona": [
+  {
+   "id": "p-llegada",
+   "icono": "🚪",
+   "titulo": "Llega un cliente",
+   "claves": "bienvenida mesa",
+   "pasos": {
+    "inicio": {
+     "texto": "¡Buenas, bienvenidos a La Ramadita! ¿Cuántas personas son?",
+     "nota": "Mira a los ojos y sonríe. Si estás ocupado, igual salúdalo.",
+     "opciones": [
+      {
+       "si": "Hay mesa",
+       "a": "mesa"
+      },
+      {
+       "si": "Está lleno",
+       "a": "lleno"
+      },
+      {
+       "si": "Vienen con niños",
+       "a": "ninos"
+      }
+     ]
+    },
+    "mesa": {
+     "texto": "Pasen por aquí, por favor. Ya les traigo la carta de hoy.",
+     "opciones": [
+      {
+       "si": "Ya van a pedir",
+       "a": "p-pedido/inicio"
+      }
+     ]
+    },
+    "ninos": {
+     "texto": "También tenemos zona de juegos para los niños. ¿Les gustaría una mesa cerca?",
+     "opciones": [
+      {
+       "si": "Ya van a pedir",
+       "a": "p-pedido/inicio"
+      }
+     ]
+    },
+    "lleno": {
+     "texto": "En este momento estamos llenos, disculpen. ¿Desean esperar un momentito? Apenas se libere una mesa, les aviso.",
+     "opciones": [
+      {
+       "si": "Se liberó una mesa",
+       "a": "mesa"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "p-pedido",
+   "icono": "📝",
+   "titulo": "Tomar el pedido",
+   "claves": "orden recomendar plato",
+   "pasos": {
+    "inicio": {
+     "texto": "¿Ya saben qué les gustaría o les ayudo a elegir?",
+     "opciones": [
+      {
+       "si": "Ya eligieron",
+       "a": "repetir"
+      },
+      {
+       "si": "Piden recomendación",
+       "a": "recomendar"
+      },
+      {
+       "si": "Se acabó ese plato",
+       "a": "agotado"
+      }
+     ]
+    },
+    "recomendar": {
+     "texto": "¡Claro! ¿Qué le provoca hoy: pollo, carne o pescado? Le digo qué tenemos.",
+     "opciones": [
+      {
+       "si": "Ya eligieron",
+       "a": "repetir"
+      }
+     ]
+    },
+    "agotado": {
+     "texto": "Ese plato se nos acaba de terminar, disculpe. ¿Le puedo sugerir otro parecido?",
+     "opciones": [
+      {
+       "si": "Eligió otro",
+       "a": "repetir"
+      }
+     ]
+    },
+    "repetir": {
+     "texto": "Perfecto, le repito su pedido para no equivocarme. ¿Está todo bien?",
+     "nota": "Repite cada plato y su cantidad antes de ir a cocina.",
+     "opciones": [
+      {
+       "si": "El pedido demora",
+       "a": "p-demora/inicio"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "p-demora",
+   "icono": "⏳",
+   "titulo": "El pedido demora",
+   "claves": "tarde espera",
+   "pasos": {
+    "inicio": {
+     "texto": "Disculpe la espera. Voy a cocina a revisar su pedido y le aviso enseguida.",
+     "nota": "Avisa antes de que el cliente reclame. Y vuelve de verdad.",
+     "opciones": [
+      {
+       "si": "Ya averigüé",
+       "a": "aviso"
+      },
+      {
+       "si": "Está molesto",
+       "a": "p-reclamo/inicio"
+      }
+     ]
+    },
+    "aviso": {
+     "texto": "Ya lo están terminando. Muchas gracias por su paciencia.",
+     "nota": "Dilo solo si es verdad. Si falta más, díselo con sinceridad.",
+     "opciones": []
+    }
+   }
+  },
+  {
+   "id": "p-reclamo",
+   "icono": "🙏",
+   "titulo": "Un reclamo en mesa",
+   "claves": "queja molesto frio",
+   "pasos": {
+    "inicio": {
+     "texto": "Tiene razón en decírmelo, le pido disculpas. Cuénteme, ¿qué pasó?",
+     "nota": "Escucha sin interrumpir ni justificarte.",
+     "opciones": [
+      {
+       "si": "Problema con el plato",
+       "a": "plato"
+      },
+      {
+       "si": "Sigue molesto",
+       "a": "encargado"
+      }
+     ]
+    },
+    "plato": {
+     "texto": "Permítame llevarlo a cocina para revisarlo. Regreso enseguida con usted.",
+     "opciones": [
+      {
+       "si": "Quedó resuelto",
+       "a": "resuelto"
+      },
+      {
+       "si": "Sigue molesto",
+       "a": "encargado"
+      }
+     ]
+    },
+    "encargado": {
+     "texto": "Entiendo su molestia. Voy a llamar al encargado para que lo ayude ahora mismo.",
+     "opciones": [
+      {
+       "si": "Quedó resuelto",
+       "a": "resuelto"
+      }
+     ]
+    },
+    "resuelto": {
+     "texto": "Gracias por su paciencia y por avisarnos. ¿Hay algo más en que lo pueda ayudar?",
+     "opciones": []
+    }
+   }
+  },
+  {
+   "id": "p-cuenta",
+   "icono": "🧾",
+   "titulo": "La cuenta y despedida",
+   "claves": "pagar cobrar chau",
+   "pasos": {
+    "inicio": {
+     "texto": "¿Desean algo más o les traigo la cuenta?",
+     "opciones": [
+      {
+       "si": "Piden la cuenta",
+       "a": "cuenta"
+      }
+     ]
+    },
+    "cuenta": {
+     "texto": "Aquí tiene su cuenta. Revísela con calma, por favor. ¿Qué tal estuvo todo?",
+     "opciones": [
+      {
+       "si": "Les gustó",
+       "a": "gracias"
+      },
+      {
+       "si": "Algo no les gustó",
+       "a": "p-reclamo/inicio"
+      }
+     ]
+    },
+    "gracias": {
+     "texto": "¡Qué alegría! Muchas gracias por su visita. ¡Los esperamos pronto!",
+     "opciones": []
+    }
+   }
+  }
+ ],
+ "practica": {
+  "fb-messenger": "Hola, vi su publicación en Facebook. ¿Cómo hago un pedido?",
+  "delivery": "Hola, buenas. ¿Hacen delivery?",
+  "menu": "Buenas, ¿qué hay de menú hoy?",
+  "llevar": "Hola, quisiera pedir para llevar",
+  "reserva": "Buenas, quiero reservar una mesa",
+  "precio": "Hola, ¿qué precio tienen sus platos?",
+  "ubicacion": "¿Dónde están ubicados?",
+  "reclamo": "Buenas, mi pedido llegó mal",
+  "saludo": "Hola, buenas"
+ },
+ "cliente": {
+  "Dice que no tiene WhatsApp": "No tengo WhatsApp",
+  "Dice que ya escribió": "Ya les escribí por WhatsApp",
+  "Prefiere seguir por aquí": "¿Y no puede ser por aquí nomás?",
+  "Sigue reclamando en público": "¡Pero nadie me soluciona nada!",
+  "Pregunta dónde estamos": "¿Dónde quedan?",
+  "Pregunta por el menú": "¿Qué hay de menú hoy?",
+  "Quiere delivery": "¿Me lo pueden enviar a mi casa?",
+  "Quiere pedir para llevar": "Quiero pedir para llevar",
+  "Quiere reservar": "¿Puedo reservar una mesa?",
+  "Pregunta dónde están o el horario": "¿Dónde están y hasta qué hora atienden?",
+  "Tiene un reclamo": "Quiero hacer un reclamo",
+  "Ya eligió su plato": "Quiero un ají de gallina",
+  "Pregunta el precio": "¿Y cuánto cuesta?",
+  "Pide un plato que no hay": "¿Tienen pachamanca?",
+  "Solo estaba consultando": "Ah ya, solo estaba consultando",
+  "Viene al local": "Voy a comer allá",
+  "Lo recoge": "Mejor paso a recogerlo",
+  "Pregunta cómo llegar": "¿Cómo llego?",
+  "Quiere asegurar su mesa": "¿Me pueden separar una mesa?",
+  "Agradece o se despide": "Ya, muchas gracias",
+  "Eligió otro plato": "Entonces deme un arroz con pollo",
+  "Prefiere otro día": "Mejor otro día",
+  "Envió pedido y ubicación": "Quiero 2 ají de gallina, le mando mi ubicación 📍",
+  "Envió solo el pedido": "Quiero 2 ají de gallina",
+  "Envió solo la ubicación": "Esta es mi ubicación 📍",
+  "Pregunta cuánto cuesta la moto": "¿Cuánto cuesta la moto?",
+  "Prefiere recogerlo": "Mejor paso a recogerlo",
+  "Envió la ubicación": "Esta es mi ubicación 📍, frente al parque",
+  "Envió el pedido": "Quiero 2 ají de gallina",
+  "Envió la ubicación, falta el pedido": "Estoy aquí 📍",
+  "Ya no desea el pedido": "No, déjelo nomás, gracias",
+  "Sí, confirma": "Sí, por favor",
+  "Pregunta cómo pagar": "¿Cómo le pago?",
+  "Le parece caro el envío": "Uy, muy caro el envío",
+  "Acepta el envío": "Ya, envíemelo nomás",
+  "Pregunta por qué demora": "¿Ya sale mi pedido? Está demorando",
+  "Está molesto": "¡Llevo mucho rato esperando!",
+  "Ya lo recibió": "Ya me llegó, gracias",
+  "Hubo un problema": "Me llegó incompleto",
+  "Envió todos los datos": "Soy Carlos, para la 1 de la tarde",
+  "Falta algún dato": "Soy Carlos",
+  "Prefiere delivery": "¿Mejor me lo pueden enviar?",
+  "Ya envió todo": "Listo, ahí le envié todo",
+  "Aceptó": "Ya, no hay problema",
+  "No puede": "No puedo, gracias",
+  "Pregunta por qué se paga antes": "¿Por qué tengo que pagar antes?",
+  "No quiere pagar por adelantado": "No quiero pagar por adelantado",
+  "Sí, acepta": "Ya, está bien",
+  "No quiere adelantar": "No, no quiero adelantar",
+  "Envió la captura": "Ya pagué, aquí está la captura 🧾",
+  "Propuso otra hora o día": "¿Y a las 3 de la tarde?",
+  "Dijo qué plato": "El ají de gallina",
+  "Sí, lo quiere": "Ya, quiero uno",
+  "Le parece caro": "Uy, está caro",
+  "Lo va a pensar": "Lo voy a pensar",
+  "Eligió otra opción": "Algo con pollo",
+  "Dice que ya viene": "Ya, voy para allá",
+  "Paga al recibir o recoger": "Le pago en efectivo cuando llegue",
+  "Contó lo que pasó": "La comida llegó fría y faltaba un refresco",
+  "Escribe muy molesto": "¡Pésimo servicio, estoy muy molesto!",
+  "Quedó resuelto": "Ya, está bien, gracias por solucionarlo",
+  "Le gustó": "¡Estuvo muy rico!",
+  "No le gustó": "La verdad, no me gustó"
+ }
+}
